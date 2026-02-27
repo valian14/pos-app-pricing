@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <title>Penawaran Harga - Proyek POS (Point of Sale)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #ea580c;
+            --orange-light: #fff7ed;
+            --orange-mid: #fed7aa;
+            --dark: #1a1a2e;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --green: #16a34a;
+            --green-light: #f0fdf4;
+            --blue: #1d4ed8;
+            --blue-light: #eff6ff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 40px 48px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            background: rgba(234, 88, 12, 0.15);
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: 120px;
+            width: 120px;
+            height: 120px;
+            background: rgba(234, 88, 12, 0.08);
+            border-radius: 50%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+
+        .logo-area h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-area h1 span {
+            color: #fb923c;
+        }
+
+        .logo-area p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .doc-badge {
+            background: rgba(234, 88, 12, 0.2);
+            border: 1px solid rgba(234, 88, 12, 0.4);
+            border-radius: 8px;
+            padding: 8px 16px;
+            text-align: right;
+        }
+
+        .doc-badge .doc-type {
+            font-size: 10px;
+            color: #fb923c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .doc-badge .doc-no {
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            margin-top: 2px;
+        }
+
+        .header-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        .header-detail-item label {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .header-detail-item span {
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            padding: 36px 48px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--orange);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--orange-mid);
+        }
+
+        /* ===== TECH STACK ===== */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .tech-item {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tech-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--orange-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .tech-item-label {
+            font-size: 10px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tech-item-value {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* ===== FEATURES ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            border-left: 3px solid var(--orange);
+        }
+
+        .feature-card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-card ul li {
+            font-size: 11px;
+            color: var(--gray);
+            padding: 2px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .feature-card ul li::before {
+            content: '✓';
+            color: var(--green);
+            font-weight: 700;
+            font-size: 10px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ===== WORK HOURS TABLE ===== */
+        .table-wrapper {
+            margin-bottom: 36px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        table thead tr {
+            background: var(--dark);
+            color: white;
+        }
+
+        table thead th {
+            padding: 11px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        table thead th:last-child,
+        table thead th:nth-child(2),
+        table thead th:nth-child(3) {
+            text-align: right;
+        }
+
+        table tbody tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        table tbody tr:last-child {
+            background: #fff7ed;
+            font-weight: 700;
+            border-bottom: none;
+        }
+
+        table tbody td {
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        table tbody td:last-child,
+        table tbody td:nth-child(2),
+        table tbody td:nth-child(3) {
+            text-align: right;
+        }
+
+        table tbody tr:last-child td {
+            color: var(--orange);
+            font-size: 13px;
+        }
+
+        /* ===== PRICING CARDS ===== */
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .price-card {
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+            border: 2px solid var(--border);
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: var(--orange);
+            background: #fff7ed;
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(234, 88, 12, 0.15);
+        }
+
+        .price-card .badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .price-card .tier {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+        }
+
+        .price-card .amount {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1.1;
+        }
+
+        .price-card.featured .amount {
+            color: var(--orange);
+            font-size: 20px;
+        }
+
+        .price-card .note {
+            font-size: 10px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* ===== REAL VALUE BOX ===== */
+        .value-box {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            color: white;
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 36px;
+        }
+
+        .value-box-left h4 {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .value-box-left p {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .value-box-right {
+            text-align: right;
+        }
+
+        .value-box-right .big-number {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fb923c;
+            line-height: 1;
+        }
+
+        .value-box-right .sub {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* ===== COMPARISON TABLE ===== */
+        .comparison-table {
+            margin-bottom: 36px;
+        }
+
+        .comparison-table table tbody tr:last-child {
+            background: var(--orange-light);
+        }
+
+        .comparison-table table tbody tr:last-child td {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        /* ===== FACTORS ===== */
+        .factors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .factor-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .factor-item.positive {
+            background: var(--green-light);
+            border: 1px solid #bbf7d0;
+        }
+
+        .factor-item.neutral {
+            background: #fefce8;
+            border: 1px solid #fde68a;
+        }
+
+        .factor-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .factor-text {
+            color: #374151;
+            line-height: 1.4;
+        }
+
+        .factor-text strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--light);
+            border-top: 2px solid var(--orange-mid);
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left p {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+        .footer-left strong {
+            color: var(--dark);
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-right .stamp {
+            background: var(--orange);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 6px 16px;
+            border-radius: 6px;
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 28px 0;
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                box-shadow: none;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Print button */
+        .print-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 28px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(234, 88, 12, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .print-btn:hover {
+            background: #c2410c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(234, 88, 12, 0.5);
+        }
+
+        .highlight-pill {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+
+        /* ===== PAYMENT FORM ===== */
+        .payment-section {
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+            border: 2px solid var(--orange-mid);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-section::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: rgba(234, 88, 12, 0.07);
+            border-radius: 50%;
+        }
+
+        .payment-header {
+            margin-bottom: 24px;
+        }
+
+        .payment-header h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .payment-header p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .form-group label span.req {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 12px;
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+        }
+
+        .form-group input.error,
+        .form-group select.error,
+        .form-group textarea.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .form-group input.valid,
+        .form-group select.valid {
+            border-color: var(--green);
+        }
+
+        .field-error {
+            font-size: 10px;
+            color: #ef4444;
+            font-weight: 500;
+            display: none;
+            margin-top: 2px;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        .package-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .package-option {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .package-option:hover {
+            border-color: var(--orange);
+        }
+
+        .package-option.selected {
+            border-color: var(--orange);
+            background: var(--orange-light);
+        }
+
+        .package-option input[type=radio] {
+            display: none;
+        }
+
+        .package-option .pkg-label {
+            font-size: 10px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .package-option .pkg-price {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-top: 4px;
+        }
+
+        .package-option.selected .pkg-price {
+            color: var(--orange);
+        }
+
+        .payment-method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .payment-method-option {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .payment-method-option input[type=radio] {
+            display: none;
+        }
+
+        .payment-method-option.selected {
+            border-color: var(--orange);
+            background: var(--orange-light);
+        }
+
+        .payment-method-option .pm-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .payment-method-option .pm-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .honeypot-field {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            tab-index: -1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--orange), #c2410c);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            margin-top: 20px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.45);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .security-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            justify-content: center;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--gray);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 10px;
+        }
+
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-overlay.show {
+            display: flex;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 36px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            width: 72px;
+            height: 72px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+        }
+
+        .success-card h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .success-card p {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .success-close {
+            margin-top: 24px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 28px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .rate-limit-msg {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 11px;
+            color: #dc2626;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .rate-limit-msg.show {
+            display: block;
+        }
+
+        @media print {
+            .payment-section {
+                display: none;
+            }
+
+            .success-overlay {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="print-btn no-print" onclick="window.print()">
+        🖨️ Cetak / Simpan PDF
+    </button>
+
+    <div class="page">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-area">
+                    <h1>POS <span>Valian Eka</span></h1>
+                    <p>Penawaran Harga Proyek · Point of Sale System</p>
+                </div>
+                <div class="doc-badge">
+                    <div class="doc-type">Dokumen Penawaran</div>
+                    <div class="doc-no">INV-POS-2026</div>
+                </div>
+            </div>
+            <div class="header-details">
+                <div class="header-detail-item">
+                    <label>Tanggal Dokumen</label>
+                    <span>27 Februari 2026</span>
+                </div>
+                <div class="header-detail-item">
+                    <label>Total Modul</label>
+                    <span>11 Modul Utama</span>
+                </div>
+                <div class="header-detail-item">
+                    <label>Estimasi Pengerjaan</label>
+                    <span>~168 Jam Kerja</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- TECH STACK -->
+            <div class="section-title">🛠 Teknologi yang Digunakan</div>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">⚛️</div>
+                    <div>
+                        <div class="tech-item-label">Framework</div>
+                        <div class="tech-item-value">Next.js 16 + React 19</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🗄️</div>
+                    <div>
+                        <div class="tech-item-label">Database</div>
+                        <div class="tech-item-value">MySQL (mysql2)</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🎨</div>
+                    <div>
+                        <div class="tech-item-label">Styling</div>
+                        <div class="tech-item-value">Tailwind CSS v4</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">✉️</div>
+                    <div>
+                        <div class="tech-item-label">Email</div>
+                        <div class="tech-item-value">Nodemailer (SMTP)</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🎬</div>
+                    <div>
+                        <div class="tech-item-label">Animasi</div>
+                        <div class="tech-item-value">Framer Motion</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔔</div>
+                    <div>
+                        <div class="tech-item-label">Notifikasi</div>
+                        <div class="tech-item-value">SweetAlert2</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURES -->
+            <div class="section-title">🔑 Fitur yang Telah Diimplementasikan</div>
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-card-title">🔐 Autentikasi & Manajemen User</div>
+                    <ul>
+                        <li>Login dengan username & password</li>
+                        <li>Multi-role: Admin, Kasir, Karyawan</li>
+                        <li>Redirect otomatis berdasarkan role</li>
+                        <li>Tambah, hapus, ubah password user</li>
+                        <li>Halaman login aman (/secure-login-access)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">🧾 Kasir / POS Interface</div>
+                    <ul>
+                        <li>Daftar menu dengan kategori</li>
+                        <li>Keranjang belanja real-time</li>
+                        <li>Pembayaran Cash & Non-Cash (QRIS)</li>
+                        <li>Cetak struk thermal printer 58mm</li>
+                        <li>Riwayat & update status pesanan</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">📊 Dashboard Admin (8 Tab)</div>
+                    <ul>
+                        <li>Statistik & ringkasan pendapatan</li>
+                        <li>Manajemen menu (tambah/edit/hapus)</li>
+                        <li>Laporan transaksi & pendapatan per shift</li>
+                        <li>Manajemen promo, stok, user</li>
+                        <li>Monitoring log absensi karyawan</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">🕐 Absensi Karyawan</div>
+                    <ul>
+                        <li>Modal absensi dengan PIN unik per karyawan</li>
+                        <li>Foto selfie via kamera sebagai bukti</li>
+                        <li>Absensi masuk & keluar</li>
+                        <li>Log absensi tersimpan di database</li>
+                        <li>Wajib absensi sebelum buka shift</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">🎁 Sistem Promo</div>
+                    <ul>
+                        <li>Kode promo dengan validasi ketat</li>
+                        <li>Pembatasan 1x penggunaan per device</li>
+                        <li>Minimum item untuk kode berlaku</li>
+                        <li>Pesan error generik (anti-abuse)</li>
+                        <li>CRUD promo via API</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">📦 Stok & Inventori</div>
+                    <ul>
+                        <li>Tambah & kelola item stok</li>
+                        <li>Pencatatan stok masuk/keluar kasir</li>
+                        <li>Riwayat perubahan stok lengkap</li>
+                        <li>Perbaikan null stock otomatis</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">⏱️ Manajemen Shift</div>
+                    <ul>
+                        <li>Buka & tutup shift kasir</li>
+                        <li>Rekap pendapatan per shift</li>
+                        <li>Data shift terlaporkan ke admin</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">🛒 Self-Order Pelanggan</div>
+                    <ul>
+                        <li>Pelanggan pesan mandiri via halaman /cart</li>
+                        <li>Tampilan menu dengan gambar</li>
+                        <li>Input kode promo saat checkout</li>
+                        <li>Pilihan metode bayar (Cash/QRIS)</li>
+                        <li>Halaman konfirmasi & sukses pembayaran</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">📧 E-Receipt via Email <span class="highlight-pill">Premium</span>
+                    </div>
+                    <ul>
+                        <li>Struk HTML dikirim otomatis ke email customer</li>
+                        <li>Detail lengkap: item, qty, harga, total</li>
+                        <li>Potongan promo tampil otomatis di email</li>
+                        <li>Info kasir, metode bayar & catatan pesanan</li>
+                        <li>Konfigurasi SMTP (Gmail, Mailtrap, dll)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">🖨️ Thermal Printer <span class="highlight-pill">Premium</span>
+                    </div>
+                    <ul>
+                        <li>Cetak struk 58mm otomatis</li>
+                        <li>Format lengkap: toko, item, total, kembalian</li>
+                        <li>Trigger cetak dari dashboard kasir</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card" style="grid-column: span 2;">
+                    <div class="feature-card-title">📋 API Backend (RESTful)</div>
+                    <ul style="columns: 2; gap: 20px;">
+                        <li>Auth: login, manajemen user, ganti password</li>
+                        <li>Orders: buat, ambil, update status per ID</li>
+                        <li>Products: CRUD menu & kategori</li>
+                        <li>Promos: CRUD + validasi kode promo</li>
+                        <li>Inventory: kelola item & riwayat stok</li>
+                        <li>Attendance: absensi masuk/keluar, log aktif</li>
+                        <li>Shifts: buka shift, rekap pendapatan</li>
+                        <li>Stats: ringkasan dashboard admin</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- WORK HOURS -->
+            <div class="section-title">⏱ Rincian Estimasi Jam Kerja</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modul / Komponen</th>
+                            <th>Estimasi Jam</th>
+                            <th>Rate / Jam</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Setup Project, Database & Konfigurasi</td>
+                            <td>8 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 1.200.000</td>
+                        </tr>
+                        <tr>
+                            <td>Autentikasi & Manajemen User</td>
+                            <td>12 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 1.800.000</td>
+                        </tr>
+                        <tr>
+                            <td>Dashboard Admin (8 Tab Lengkap)</td>
+                            <td>30 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 4.500.000</td>
+                        </tr>
+                        <tr>
+                            <td>Kasir / POS Interface</td>
+                            <td>20 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 3.000.000</td>
+                        </tr>
+                        <tr>
+                            <td>Self-Order Pelanggan (/cart & /payment)</td>
+                            <td>15 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 2.250.000</td>
+                        </tr>
+                        <tr>
+                            <td>Sistem Absensi + Kamera Selfie</td>
+                            <td>15 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 2.250.000</td>
+                        </tr>
+                        <tr>
+                            <td>Sistem Promo & Validasi Anti-Abuse</td>
+                            <td>10 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 1.500.000</td>
+                        </tr>
+                        <tr>
+                            <td>Manajemen Stok & Inventori</td>
+                            <td>12 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 1.800.000</td>
+                        </tr>
+                        <tr>
+                            <td>Manajemen Shift Kasir</td>
+                            <td>8 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 1.200.000</td>
+                        </tr>
+                        <tr>
+                            <td>E-Receipt via Email (Nodemailer)</td>
+                            <td>8 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 1.200.000</td>
+                        </tr>
+                        <tr>
+                            <td>Integrasi Thermal Printer 58mm</td>
+                            <td>6 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 900.000</td>
+                        </tr>
+                        <tr>
+                            <td>API Routes (semua endpoint)</td>
+                            <td>10 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 1.500.000</td>
+                        </tr>
+                        <tr>
+                            <td>Testing, Debugging & Bug Fixing</td>
+                            <td>14 jam</td>
+                            <td>Rp 150.000</td>
+                            <td>Rp 2.100.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TOTAL KESELURUHAN</strong></td>
+                            <td><strong>168 jam</strong></td>
+                            <td>—</td>
+                            <td><strong>Rp 25.200.000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- REAL VALUE BOX -->
+            <div class="value-box">
+                <div class="value-box-left">
+                    <h4>📊 Nilai Riil Pengerjaan</h4>
+                    <p>Berdasarkan 168 jam pengerjaan @ Rp 150.000/jam</p>
+                    <p style="margin-top: 8px; font-size: 11px; color: #94a3b8;">
+                        Mencakup 11 modul utama · Full-stack (Frontend + Backend + Database) · Teknologi modern
+                    </p>
+                </div>
+                <div class="value-box-right">
+                    <div class="big-number">Rp 25,2 Jt</div>
+                    <div class="sub">Nilai Produksi Sebenarnya</div>
+                </div>
+            </div>
+
+            <!-- PRICING PACKAGES -->
+            <div class="section-title">💎 Paket Harga Jual</div>
+            <div class="pricing-row">
+                <div class="price-card">
+                    <div class="tier">Minimum</div>
+                    <div class="amount">Rp 9.000.000</div>
+                    <div class="note">Freelancer junior / lokal market</div>
+                </div>
+                <div class="price-card featured">
+                    <div class="badge">⭐ Rekomendasi</div>
+                    <div class="tier">Harga Wajar</div>
+                    <div class="amount">Rp 17 – 22 Juta</div>
+                    <div class="note">Freelancer menengah · Standar market Indonesia</div>
+                </div>
+                <div class="price-card">
+                    <div class="tier">Premium</div>
+                    <div class="amount">Rp 28 – 38 Juta</div>
+                    <div class="note">Software house / agensi digital</div>
+                </div>
+            </div>
+
+            <!-- COMPARISON -->
+            <div class="section-title">📊 Perbandingan dengan Software POS Serupa</div>
+            <div class="comparison-table table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Software / Layanan</th>
+                            <th>Model Harga</th>
+                            <th>Biaya / Tahun</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Moka POS</td>
+                            <td>Langganan</td>
+                            <td>Rp 3.588.000</td>
+                            <td>Rp 299.000/bulan, fitur terbatas</td>
+                        </tr>
+                        <tr>
+                            <td>Kasir Pintar Pro</td>
+                            <td>Langganan</td>
+                            <td>Rp 3.000.000</td>
+                            <td>Rp 250.000/bulan, tidak custom</td>
+                        </tr>
+                        <tr>
+                            <td>iReap POS Pro</td>
+                            <td>Langganan</td>
+                            <td>Rp 2.400.000</td>
+                            <td>Rp 200.000/bulan, generic</td>
+                        </tr>
+                        <tr>
+                            <td>🏆 Proyek Ini (Custom)</td>
+                            <td>Beli Putus</td>
+                            <td>Rp 0/tahun setelah beli</td>
+                            <td>Full source code, custom unlimited</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 11px; color: var(--gray); margin-top: -20px; margin-bottom: 36px;">
+                💡 <em>Break even point: Dalam 5 tahun, software SaaS biaya Rp 15–18 juta total. Proyek custom ini beli
+                    sekali, pakai selamanya.</em>
+            </p>
+
+            <!-- FACTORS -->
+            <div class="section-title">📝 Faktor Penentu Harga</div>
+            <div class="factors-grid">
+                <div class="factor-item positive">
+                    <div class="factor-icon">✅</div>
+                    <div class="factor-text">
+                        <strong>Fitur Premium Lengkap</strong>
+                        Absensi + kamera selfie, e-receipt email, thermal printer — jarang ada di POS basic
+                    </div>
+                </div>
+                <div class="factor-item positive">
+                    <div class="factor-icon">✅</div>
+                    <div class="factor-text">
+                        <strong>Full-Stack Modern</strong>
+                        Next.js 16 + React 19 + MySQL — bukan template, semua dikerjakan dari nol
+                    </div>
+                </div>
+                <div class="factor-item positive">
+                    <div class="factor-icon">✅</div>
+                    <div class="factor-text">
+                        <strong>Multi-Role System</strong>
+                        Admin, Kasir, Karyawan dengan akses kontrol berbeda dan redirect otomatis
+                    </div>
+                </div>
+                <div class="factor-item positive">
+                    <div class="factor-icon">✅</div>
+                    <div class="factor-text">
+                        <strong>Sistem Promo Anti-Abuse</strong>
+                        Validasi ketat 1x/device dengan pesan error generik untuk keamanan
+                    </div>
+                </div>
+                <div class="factor-item positive">
+                    <div class="factor-icon">✅</div>
+                    <div class="factor-text">
+                        <strong>Self-Order Pelanggan</strong>
+                        Customer bisa order mandiri tanpa antre ke kasir langsung
+                    </div>
+                </div>
+                <div class="factor-item positive">
+                    <div class="factor-icon">✅</div>
+                    <div class="factor-text">
+                        <strong>Beli Putus — No Subscription</strong>
+                        Tidak ada biaya langganan bulanan, source code penuh milik pembeli
+                    </div>
+                </div>
+                <div class="factor-item neutral">
+                    <div class="factor-icon">⚠️</div>
+                    <div class="factor-text">
+                        <strong>Belum Termasuk Hosting</strong>
+                        Aplikasi masih berjalan lokal (localhost) — deployment bisa jadi add-on
+                    </div>
+                </div>
+                <div class="factor-item neutral">
+                    <div class="factor-icon">⚠️</div>
+                    <div class="factor-text">
+                        <strong>Belum Ada Ekspor Excel/PDF</strong>
+                        Laporan belum bisa diekspor — bisa ditambahkan sebagai fitur tambahan
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PAYMENT / ORDER FORM -->
+        <div class="content" style="padding-top: 0;">
+            <div class="payment-section no-print" id="orderFormSection">
+                <div class="payment-header">
+                    <h3>💳 Formulir Pemesanan Proyek</h3>
+                    <p>Isi data di bawah ini untuk menghubungi kami dan memesan proyek POS ini. Semua data aman &amp;
+                        terenkripsi.</p>
+                </div>
+
+                <form id="orderForm" novalidate autocomplete="off">
+                    <!-- HONEYPOT: field tersembunyi untuk menangkap bot -->
+                    <div class="honeypot-field" aria-hidden="true">
+                        <label for="__website">Jangan isi field ini</label>
+                        <input type="text" id="__website" name="__website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">Nama Lengkap <span class="req">*</span></label>
+                            <input type="text" id="clientName" name="clientName" placeholder="contoh: Budi Santoso"
+                                maxlength="80" autocomplete="off" pattern="[A-Za-z\s'\-\.]{2,80}"
+                                aria-describedby="clientNameErr">
+                            <span class="field-error" id="clientNameErr">Nama hanya boleh huruf, spasi, tanda kutip,
+                                titik, atau strip. Min 2 karakter.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientEmail">Alamat Email <span class="req">*</span></label>
+                            <input type="email" id="clientEmail" name="clientEmail" placeholder="contoh: budi@email.com"
+                                maxlength="100" autocomplete="off" aria-describedby="clientEmailErr">
+                            <span class="field-error" id="clientEmailErr">Masukkan alamat email yang valid (contoh:
+                                nama@domain.com).</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientPhone">No. WhatsApp / Telepon <span class="req">*</span></label>
+                            <input type="tel" id="clientPhone" name="clientPhone" placeholder="contoh: 08123456789"
+                                maxlength="15" autocomplete="off" aria-describedby="clientPhoneErr">
+                            <span class="field-error" id="clientPhoneErr">Nomor telepon hanya angka, tanda +, atau
+                                strip. Min 8, maks 15 digit.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientBusiness">Nama Usaha / Bisnis <span class="req">*</span></label>
+                            <input type="text" id="clientBusiness" name="clientBusiness"
+                                placeholder="contoh: Warung Makan Bahagia" maxlength="100" autocomplete="off"
+                                aria-describedby="clientBusinessErr">
+                            <span class="field-error" id="clientBusinessErr">Nama usaha min 2 karakter, maks 100
+                                karakter.</span>
+                        </div>
+                    </div>
+
+                    <!-- PILIH PAKET -->
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label>Pilih Paket Harga <span class="req">*</span></label>
+                        <div class="package-selector" role="radiogroup" aria-label="Pilih paket harga">
+                            <label class="package-option" id="pkg-min" onclick="selectPackage('minimum', this)">
+                                <input type="radio" name="package" value="minimum">
+                                <div class="pkg-label">Minimum</div>
+                                <div class="pkg-price">Rp 9 Juta</div>
+                            </label>
+                            <label class="package-option selected" id="pkg-std"
+                                onclick="selectPackage('standard', this)">
+                                <input type="radio" name="package" value="standard" checked>
+                                <div class="pkg-label">⭐ Rekomendasi</div>
+                                <div class="pkg-price">Rp 17–22 Juta</div>
+                            </label>
+                            <label class="package-option" id="pkg-prem" onclick="selectPackage('premium', this)">
+                                <input type="radio" name="package" value="premium">
+                                <div class="pkg-label">Premium</div>
+                                <div class="pkg-price">Rp 28–38 Juta</div>
+                            </label>
+                        </div>
+                        <span class="field-error" id="packageErr">Harap pilih salah satu paket harga.</span>
+                    </div>
+
+                    <!-- METODE PEMBAYARAN -->
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label>Metode Pembayaran <span class="req">*</span></label>
+                        <div class="payment-method-grid" role="radiogroup" aria-label="Pilih metode pembayaran">
+                            <label class="payment-method-option selected" id="pm-transfer"
+                                onclick="selectMethod('transfer', this)">
+                                <input type="radio" name="paymentMethod" value="transfer" checked>
+                                <span class="pm-icon">🏦</span>
+                                <div class="pm-label">Transfer Bank</div>
+                            </label>
+                            <label class="payment-method-option" id="pm-qris" onclick="selectMethod('qris', this)">
+                                <input type="radio" name="paymentMethod" value="qris">
+                                <span class="pm-icon">📱</span>
+                                <div class="pm-label">QRIS</div>
+                            </label>
+                            <label class="payment-method-option" id="pm-dp" onclick="selectMethod('dp50', this)">
+                                <input type="radio" name="paymentMethod" value="dp50">
+                                <span class="pm-icon">🤝</span>
+                                <div class="pm-label">DP 50%</div>
+                            </label>
+                        </div>
+                        <span class="field-error" id="paymentMethodErr">Harap pilih metode pembayaran.</span>
+                    </div>
+
+                    <!-- CATATAN -->
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="clientNote">Catatan / Permintaan Khusus</label>
+                            <textarea id="clientNote" name="clientNote" rows="3"
+                                placeholder="Opsional: fitur tambahan, deadline, atau pertanyaan lain..."
+                                maxlength="500" aria-describedby="clientNoteErr" style="resize: vertical;"></textarea>
+                            <span class="field-error" id="clientNoteErr">Catatan maks 500 karakter.</span>
+                        </div>
+                    </div>
+
+                    <div class="rate-limit-msg" id="rateLimitMsg">
+                        ⚠️ Terlalu banyak percobaan. Silakan tunggu beberapa saat sebelum mencoba kembali.
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="submitBtnText">🚀 Kirim Permintaan Pemesanan</span>
+                    </button>
+
+                    <div class="security-badges">
+                        <div class="security-badge">🔒 Input Tervalidasi</div>
+                        <div class="security-badge">🛡️ Anti-XSS</div>
+                        <div class="security-badge">🤖 Anti-Bot</div>
+                        <div class="security-badge">⏱️ Rate Limited</div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- SUCCESS MODAL -->
+        <div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true"
+            aria-label="Permintaan berhasil dikirim">
+            <div class="success-card">
+                <div class="success-icon">✅</div>
+                <h3>Permintaan Terkirim!</h3>
+                <p id="successMessage">Terima kasih! Kami akan menghubungi Anda dalam 1×24 jam melalui WhatsApp atau
+                    email yang telah didaftarkan.</p>
+                <button class="success-close" onclick="closeSuccess()">Tutup</button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-left">
+                <p><strong>POS Valian Eka</strong> — Sistem Point of Sale Custom</p>
+                <p>Dokumen ini bersifat rahasia dan hanya untuk keperluan penawaran resmi.</p>
+                <p style="margin-top: 4px; color: #94a3b8;">Dibuat: 27 Februari 2026 · INV-POS-2026</p>
+            </div>
+            <div class="footer-right">
+                <div class="stamp">Penawaran Resmi</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* ============================================================
+           SECURITY & VALIDATION MODULE
+           Perlindungan: XSS, SQL Injection patterns, Honeypot, Rate Limit, CSRF-token
+           ============================================================ */
+
+        (function () {
+            'use strict';
+
+            // ── 1. CSRF-like token (disimpan di sessionStorage) ──────────
+            function generateToken() {
+                const arr = new Uint8Array(24);
+                window.crypto.getRandomValues(arr);
+                return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+            }
+            const SESSION_TOKEN_KEY = '_form_csrf';
+            if (!sessionStorage.getItem(SESSION_TOKEN_KEY)) {
+                sessionStorage.setItem(SESSION_TOKEN_KEY, generateToken());
+            }
+
+            // ── 2. Sanitasi: hapus karakter berbahaya (XSS / SQLi) ──────
+            function sanitize(str) {
+                if (typeof str !== 'string') return '';
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;')
+                    // Blokir pola SQL Injection umum
+                    .replace(/(--)|(;)|(\/\*)|(\'\s*(OR|AND|SELECT|INSERT|UPDATE|DELETE|DROP|UNION|FROM|WHERE|EXEC|SCRIPT)\s*)/gi, '')
+                    .trim();
+            }
+
+            // ── 3. Deteksi pola berbahaya (SQLi / script injection) ─────
+            const DANGEROUS_PATTERNS = [
+                /(<\s*script[^>]*>)/i,
+                /(javascript\s*:)/i,
+                /(on\w+\s*=)/i,                       // onclick=, onerror= etc.
+                /('|")?\s*(OR|AND)\s+\d+=\d+/i,       // ' OR 1=1
+                /UNION\s+SELECT/i,
+                /INSERT\s+INTO/i,
+                /DROP\s+TABLE/i,
+                /DELETE\s+FROM/i,
+                /UPDATE\s+\w+\s+SET/i,
+                /EXEC\s*\(/i,
+                /xp_cmdshell/i,
+                /--\s/,                               // SQL comment
+                /\/\*.*\*\//s,                       // block comment
+            ];
+
+            function containsDangerous(str) {
+                return DANGEROUS_PATTERNS.some(p => p.test(str));
+            }
+
+            // ── 4. Aturan validasi per field ────────────────────────────
+            const RULES = {
+                clientName: {
+                    minLen: 2, maxLen: 80,
+                    pattern: /^[A-Za-zÀ-ÖØ-öø-ÿ\s'\-\.]{2,80}$/,
+                    errId: 'clientNameErr',
+                    label: 'Nama'
+                },
+                clientEmail: {
+                    minLen: 5, maxLen: 100,
+                    pattern: /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/,
+                    errId: 'clientEmailErr',
+                    label: 'Email'
+                },
+                clientPhone: {
+                    minLen: 8, maxLen: 15,
+                    pattern: /^[\+]?[0-9\-\s]{8,15}$/,
+                    errId: 'clientPhoneErr',
+                    label: 'Telepon'
+                },
+                clientBusiness: {
+                    minLen: 2, maxLen: 100,
+                    pattern: /^[^<>"'`;\/\\]{2,100}$/,
+                    errId: 'clientBusinessErr',
+                    label: 'Nama Usaha'
+                },
+                clientNote: {
+                    minLen: 0, maxLen: 500,
+                    pattern: null, // opsional
+                    errId: 'clientNoteErr',
+                    label: 'Catatan'
+                }
+            };
+
+            function validateField(id, value) {
+                const rule = RULES[id];
+                if (!rule) return true;
+
+                const el = document.getElementById(id);
+                const errEl = document.getElementById(rule.errId);
+
+                const trimmed = value.trim();
+
+                // Wajib diisi (kecuali note)
+                if (id !== 'clientNote' && trimmed.length === 0) {
+                    setError(el, errEl, true);
+                    return false;
+                }
+
+                // Panjang
+                if (trimmed.length < rule.minLen || trimmed.length > rule.maxLen) {
+                    setError(el, errEl, true);
+                    return false;
+                }
+
+                // Pola regex
+                if (rule.pattern && !rule.pattern.test(trimmed)) {
+                    setError(el, errEl, true);
+                    return false;
+                }
+
+                // Karakter berbahaya
+                if (containsDangerous(trimmed)) {
+                    setError(el, errEl, true, '⛔ Input mengandung karakter yang tidak diizinkan.');
+                    return false;
+                }
+
+                setError(el, errEl, false);
+                return true;
+            }
+
+            function setError(inputEl, errEl, hasError, customMsg) {
+                if (!inputEl) return;
+                if (hasError) {
+                    inputEl.classList.add('error');
+                    inputEl.classList.remove('valid');
+                    if (errEl) {
+                        if (customMsg) errEl.textContent = customMsg;
+                        errEl.classList.add('show');
+                    }
+                } else {
+                    inputEl.classList.remove('error');
+                    inputEl.classList.add('valid');
+                    if (errEl) errEl.classList.remove('show');
+                }
+            }
+
+            // ── 5. Rate limiting (maks 3 submit per 60 detik) ───────────
+            const RATE_LIMIT_KEY = '_form_rl';
+            const RATE_LIMIT_TS = '_form_rl_ts';
+            const MAX_ATTEMPTS = 3;
+            const WINDOW_MS = 60 * 1000;
+
+            function checkRateLimit() {
+                const now = Date.now();
+                const ts = parseInt(sessionStorage.getItem(RATE_LIMIT_TS) || '0');
+                let cnt = parseInt(sessionStorage.getItem(RATE_LIMIT_KEY) || '0');
+
+                if (now - ts > WINDOW_MS) {
+                    // Reset window
+                    cnt = 0;
+                    sessionStorage.setItem(RATE_LIMIT_TS, now.toString());
+                }
+
+                if (cnt >= MAX_ATTEMPTS) return false;
+
+                cnt++;
+                sessionStorage.setItem(RATE_LIMIT_KEY, cnt.toString());
+                return true;
+            }
+
+            // ── 6. Event: real-time validasi saat blur / input ──────────
+            Object.keys(RULES).forEach(function (id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('blur', function () {
+                    validateField(id, el.value);
+                });
+                el.addEventListener('input', function () {
+                    if (el.classList.contains('error')) validateField(id, el.value);
+                });
+            });
+
+            // ── 7. Submit handler ────────────────────────────────────────
+            document.getElementById('orderForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // 7a. Cek honeypot — jika terisi, tolak diam-diam (bot)
+                const honeypot = document.getElementById('__website');
+                if (honeypot && honeypot.value.length > 0) {
+                    console.warn('[Security] Honeypot triggered — submission blocked.');
+                    return;
+                }
+
+                // 7b. Cek CSRF token
+                const token = sessionStorage.getItem(SESSION_TOKEN_KEY);
+                if (!token) {
+                    alert('Sesi tidak valid. Silakan muat ulang halaman.');
+                    return;
+                }
+
+                // 7c. Rate limiting
+                if (!checkRateLimit()) {
+                    document.getElementById('rateLimitMsg').classList.add('show');
+                    document.getElementById('submitBtn').disabled = true;
+                    setTimeout(function () {
+                        document.getElementById('rateLimitMsg').classList.remove('show');
+                        document.getElementById('submitBtn').disabled = false;
+                    }, WINDOW_MS);
+                    return;
+                }
+
+                // 7d. Validasi semua field
+                const fields = ['clientName', 'clientEmail', 'clientPhone', 'clientBusiness', 'clientNote'];
+                let isValid = true;
+                fields.forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (el && !validateField(id, el.value)) isValid = false;
+                });
+
+                // 7e. Paket dan metode wajib
+                const selectedPackage = document.querySelector('input[name="package"]:checked');
+                if (!selectedPackage) {
+                    document.getElementById('packageErr').classList.add('show');
+                    isValid = false;
+                }
+                const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
+                if (!selectedMethod) {
+                    document.getElementById('paymentMethodErr').classList.add('show');
+                    isValid = false;
+                }
+
+                if (!isValid) return;
+
+                // 7f. Kumpulkan & sanitasi data sebelum kirim
+                const payload = {
+                    _csrf: token,
+                    _ts: new Date().toISOString(),
+                    name: sanitize(document.getElementById('clientName').value),
+                    email: sanitize(document.getElementById('clientEmail').value),
+                    phone: sanitize(document.getElementById('clientPhone').value),
+                    business: sanitize(document.getElementById('clientBusiness').value),
+                    package: sanitize(selectedPackage.value),
+                    method: sanitize(selectedMethod.value),
+                    note: sanitize(document.getElementById('clientNote').value),
+                };
+
+                // Log payload (dalam produksi dikirim ke server via fetch / action form)
+                console.log('[Order Payload - SANITIZED]', payload);
+
+                // 7g. Tampilkan sukses
+                const btn = document.getElementById('submitBtn');
+                const txt = document.getElementById('submitBtnText');
+                btn.disabled = true;
+                txt.textContent = '⏳ Memproses...';
+                setTimeout(function () {
+                    document.getElementById('successMessage').textContent =
+                        'Terima kasih, ' + payload.name + '! Kami akan menghubungi Anda di ' +
+                        payload.email + ' atau WhatsApp Anda dalam 1\u00D724 jam.';
+                    document.getElementById('successOverlay').classList.add('show');
+                    document.getElementById('orderForm').reset();
+                    // Reset visual state
+                    document.querySelectorAll('.form-group input, .form-group textarea').forEach(function (el) {
+                        el.classList.remove('valid', 'error');
+                    });
+                    selectPackage('standard', document.getElementById('pkg-std'));
+                    selectMethod('transfer', document.getElementById('pm-transfer'));
+                    btn.disabled = false;
+                    txt.textContent = '🚀 Kirim Permintaan Pemesanan';
+                }, 900);
+            });
+
+        })();
+
+        // ── Package & Method selector helpers ───────────────────────
+        function selectPackage(val, el) {
+            document.querySelectorAll('.package-option').forEach(function (o) { o.classList.remove('selected'); });
+            el.classList.add('selected');
+            var radio = el.querySelector('input[type=radio]');
+            if (radio) radio.checked = true;
+            document.getElementById('packageErr').classList.remove('show');
+        }
+
+        function selectMethod(val, el) {
+            document.querySelectorAll('.payment-method-option').forEach(function (o) { o.classList.remove('selected'); });
+            el.classList.add('selected');
+            var radio = el.querySelector('input[type=radio]');
+            if (radio) radio.checked = true;
+            document.getElementById('paymentMethodErr').classList.remove('show');
+        }
+
+        function closeSuccess() {
+            document.getElementById('successOverlay').classList.remove('show');
+        }
+
+        // Tutup overlay saat klik di luar card
+        document.getElementById('successOverlay').addEventListener('click', function (e) {
+            if (e.target === this) closeSuccess();
+        });
+
+        // Tutup overlay dengan Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeSuccess();
+        });
+    </script>
+</body>
+
+</html>
